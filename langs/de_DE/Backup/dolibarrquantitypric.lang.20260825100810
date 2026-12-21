@@ -1,0 +1,27 @@
+Module2024001470Name=Dolibarr Quantity Pricing
+Module2024001470Desc=Dolibarr Quantity Pricing
+# Config
+
+# Main
+dolibarrquantitypric=Staffelpreis
+dolibarrquantityprics=Staffelpreise
+
+# Tab product
+Adddolibarrquantitypric=Tarif eingeben
+NewPriceOffer=Neuer Tarif erstellen
+FromQtyLong=ab Menge(Anzahl)
+FromQty=Ab
+AllFieldIsRequired=Alle felder sind Pflichtfeldeer
+FillPriceOrDiscountField=Füllen Sie das Feld Preis oder Rabatt aus
+PriceHT=Netto Preis
+AddedBy=Erstellt durch
+PriceOrDiscountRate=Preis HT oder Reduktionsrate
+
+dolibarrquantitypricId=Staffelpreise ID
+
+dolibarrquantitypricInsert=Staffelpreise erstellt
+
+Deletedolibarrquantitypric=Preis löschen
+ConfirmDeletedolibarrquantitypric=Sind Sie sicher diesen Preis zu löschen ?
+
+CanNotDeletedolibarrquantitypric=Staffelpreise kann nicht gelöscht werden : %s

@@ -1,0 +1,32 @@
+Module520260830Name=Dolibarr Graduated Pricing
+Module520260830Desc=Dolibarr Graduated Pricing
+# Config
+
+# Main
+bulkprice=Staffelpreis
+bulkprices=Staffelpreise
+
+bulkpricessmultipricesdiscount=Multiprice_discount
+
+
+
+
+# Tab product
+BULKPRICESaddTarif=Tarif eingeben
+BULKPRICESnewTarif=Neuer Tarif erstellen
+BULKPRICESfromQtyLong=ab Menge(Anzahl)
+BULKPRICESfromQty=Ab
+BULKPRICESallFieldIsRequired=Alle felder sind Pflichtfeldeer
+BULKPRICESfillPriceOrDiscountField=Füllen Sie das Feld Preis oder Rabatt aus
+BULKPRICESpriceHT=Netto Preis
+BULKPRICESaddedBy=Erstellt durch
+BULKPRICESpriceOrDiscountRate=Preis HT oder Reduktionsrate
+
+BULKPRICESpid=Staffelpreise ID
+
+BULKPRICESpinsert=Staffelpreise erstellt
+
+BULKPRICESdelete=Preis löschen
+BULKPRICESconfirmDelete=Sind Sie sicher diesen Preis zu löschen ?
+
+BULKPRICEScanNotDelete=Staffelpreise kann nicht gelöscht werden : %s

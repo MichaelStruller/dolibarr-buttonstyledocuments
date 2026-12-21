@@ -1,0 +1,34 @@
+Module520260830Name=Dolibarr Graduated Pricing
+Module520260830Desc=Dolibarr Graduated Pricing
+# Config
+BULKPRICESsetup=Price list module setup
+BULKPRICES_CLONE_ON_CLONE_PRODUCT=Clone price list when cloning product
+BULKPRICES_SHOW_PRICES_TTC=Show prices including tax
+BULKPRICESpurge=Remove all price list (/!\ this action is irreversible)
+BULKPRICESpurgeAll=Remove all
+BULKPRICESconfirmpurge=Are you sure you want to remove all price list? <b>/!\ This action is irreversible.<b>
+BULKPRICESallRemoved=All price list have been removed
+
+# Main
+BULKPRICESbulkprice=Staffelpreis
+BULKPRICESbulkprices=Staffelpreise
+
+# Tab product
+BULKPRICESaddTarif=Tarif eingeben
+BULKPRICESnewTarif=Neuer Tarif erstellen
+BULKPRICESfromQtyLong=ab Menge(Anzahl)
+BULKPRICESfromQty=Ab
+BULKPRICESallFieldIsRequired=Alle felder sind Pflichtfeldeer
+BULKPRICESfillPriceOrDiscountField=Füllen Sie das Feld Preis oder Rabatt aus
+BULKPRICESpriceHT=Netto Preis
+BULKPRICESaddedBy=Erstellt durch
+BULKPRICESpriceOrDiscountRate=Preis HT oder Reduktionsrate
+
+BULKPRICESpid=Staffelpreise ID
+
+BULKPRICESpinsert=Staffelpreise erstellt
+
+BULKPRICESdelete=Preis löschen
+BULKPRICESconfirmDelete=Sind Sie sicher diesen Preis zu löschen ?
+
+BULKPRICEScanNotDelete=Staffelpreise kann nicht gelöscht werden : %s

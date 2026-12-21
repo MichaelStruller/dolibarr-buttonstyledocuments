@@ -1,0 +1,35 @@
+Module2024001470Name=Dolibarr Quantity Pricing
+Module2024001470Desc=Dolibarr Quantity Pricing
+# Config
+dolibarrquantitypricSetup=Price list module setup
+DOLIBARRQUANTITYPRIC_CLONE_ON_CLONE_PRODUCT=Clone price list when cloning product
+DOLIBARRQUANTITYPRIC_SHOW_PRICES_TTC=Show prices including tax
+Purgedolibarrquantitypric=Remove all price list (/!\ this action is irreversible)
+PurgeAll=Remove all
+ConfirmPurgedolibarrquantitypric=Are you sure you want to remove all price list? <b>/!\ This action is irreversible.<b>
+AlldolibarrquantitypricRemoved=All price list have been removed
+
+# Main
+dolibarrquantitypric=Price list
+dolibarrquantityprics=Price lists
+
+# Tab product
+Adddolibarrquantitypric=Add tariff
+NewPriceOffer=New tariff
+FromQtyLong=From (quantiy)
+FromQty=From
+AllFieldIsRequired=All field is required
+FillPriceOrDiscountField=Fill in the price or discount field
+PriceHT=Price HT
+PriceTTC=Price TTC
+AddedBy=Added by
+PriceOrDiscountRate=Price HT or reduction rate
+
+dolibarrquantitypricId=Price line ID
+
+dolibarrquantitypricInsert=Price list applied
+
+Deletedolibarrquantitypric=Delete price
+ConfirmDeletedolibarrquantitypric=Are you sure you want to delete this price(s) ?
+
+CanNotDeletedolibarrquantitypric=Can not delete price list : %s
