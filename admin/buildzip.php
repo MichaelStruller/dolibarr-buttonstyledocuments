@@ -1,7 +1,5 @@
 <?php
-/* Copyright (C) 2004-2017  Laurent Destailleur     <eldy@users.sourceforge.net>
- * Copyright (C) 2024       Frédéric France         <frederic.france@free.fr>
- * Copyright (C) 2026		SuperAdmin
+/* Copyright (C) 2026		Michael Struller
  *
  * This program is free software: you can redistribute it and/or modify
  * it under the terms of the GNU General Public License as published by
@@ -18,9 +16,9 @@
  */
 
 /**
- * \file    expandeddocbuilder/admin/setup.php
- * \ingroup expandeddocbuilder
- * \brief   ExpandedDocbuilder setup page.
+ * \file    buttonstyledocuments/admin/buildzip.php
+ * \ingroup buildzip
+ * \brief   buttonstyledocuments buildzip page.
  */
 
 // Load Dolibarr environment
@@ -58,21 +56,13 @@ if (!$res) {
 // Libraries
 require_once DOL_DOCUMENT_ROOT."/core/lib/admin.lib.php";
 require_once DOL_DOCUMENT_ROOT.'/core/lib/files.lib.php';
-//
-
-
 
 // Translations
 $langs->loadLangs(array(
 	"admin", 
 	"errors", 
-	//"expandeddocbuilder@expandeddocbuilder", 
 	"other", 
 	"modulebuilder" ));
-//$langs->loadLangs(array("admin", "modulebuilder", "exports", "other", "cron", "errors", "uxdocumentation"));
-// Initialize a technical object to manage hooks of page. Note that conf->hooks_modules contains an array of hook context
-/** @var HookManager $hookmanager */
-//$hookmanager->initHooks(array('expandeddocbuildersetup', 'globalsetup'));
 
 // Parameters
 $action = GETPOST('action', 'aZ09');
@@ -93,7 +83,6 @@ if (!$user->admin)
 	accessforbidden();
 }
 
-
 // Set this to 1 to use the factory to manage constants. Warning, the generated module will be compatible with version v15+ only
 $useFormSetup = 1;
 
@@ -101,7 +90,6 @@ if (!class_exists('FormSetup'))
 {
 	require_once DOL_DOCUMENT_ROOT.'/core/class/html.formsetup.class.php';
 }
-
 
 /**
  * auto detect module name and version from file name
@@ -232,7 +220,6 @@ if ($action == 'buildzip')
 		{
 			dol_mkdir($dirofmodule);
 		}
-
 		//in \core\lib\files.lib.php function dol_compress_dir() we can get an windows path seperator '\' so the regex will not exclude
 		// we replace the / with \ in the regex
 		if(DIRECTORY_SEPARATOR == '\\')
@@ -240,9 +227,7 @@ if ($action == 'buildzip')
 			//print 'DIRECTORY_SEPARATOR: '.DIRECTORY_SEPARATOR.'<br>';
 			$exclude = preg_replace('/\//', '\\', $exclude);
 		}
-
 		$result = dol_compress_dir($dir, $outputfilezip, 'zip', '/'.$exclude.'/', $moduleName);
-
 		if ($result > 0)
 		{
 			setEventMessages($langs->trans("ZipFileGeneratedInto", $outputfilezip), null);
@@ -253,8 +238,6 @@ if ($action == 'buildzip')
 			$langs->load("errors");
 			setEventMessages($langs->trans("ErrorFailToGenerateFile", $outputfilezip), null, 'errors');
 		}
-
-
 	}
 	else
 	{
@@ -263,53 +246,29 @@ if ($action == 'buildzip')
 		setEventMessages($langs->trans("ErrorCheckVersionIsDefined"), null, 'errors');
 	}
 }
-
 $action = 'edit';
-
 
 /*
  * View
  */
 
 $form = new Form($db);
-
 $help_url = '';
-
 $title = "BuildZip";
-//'../lib/'.$names[0].'.lib.php')
 llxHeader('', $langs->trans($title), $help_url, '', 0, 0, '', '', '', 'mod-'.$moduleName.' page-admin'); //expandeddocbuilder page-admin');
 
 // Subheader
 $linkback = '<a href="'.($backtopage ? $backtopage : DOL_URL_ROOT.'/admin/modules.php?restore_lastsearch_values=1').'">'.img_picto($langs->trans("BackToModuleList"), 'back', 'class="pictofixedwidth"').'<span class="hideonsmartphone">'.$langs->trans("BackToModuleList").'</span></a>';
-
 print load_fiche_titre($langs->trans($title), $linkback, 'title_setup');
 
 // Configuration header
-//$head = expandeddocbuilderAdminPrepareHead();
-//$controlclassname = 'Actions'.ucfirst($module);
-//$actionInstance = new $controlclassname($this->db);
 $functionname = $moduleName.'AdminPrepareHead';
-//$head = $names[0].AdminPrepareHead();
 $head = $functionname();
 
-//print dol_get_fiche_head($head, 'buildzip', $langs->trans($title), -1, "expandeddocbuilder@expandeddocbuilder");
 print dol_get_fiche_head($head, 'buildzip', $langs->trans($title), -1, "'.$moduleName.'@'.$moduleName.'");
 
 // Setup page goes here
-//echo '<span class="opacitymedium">'.$langs->trans("ExpandedDocbuilderSetupPage").'</span><br><br>';
 echo '<span class="opacitymedium">'.$langs->trans("BuildZip").'</span><br><br>';
-
-
-/*if ($action == 'edit') {
- print $formSetup->generateOutput(true);
- print '<br>';
- } elseif (!empty($formSetup->items)) {
- print $formSetup->generateOutput();
- print '<div class="tabsAction">';
- print '<a class="butAction" href="'.$_SERVER["PHP_SELF"].'?action=edit&token='.newToken().'">'.$langs->trans("Modify").'</a>';
- print '</div>';
- }
- */
 
 $formSetupBuildzip = new FormSetup($db);
 $item = $formSetupBuildzip->newItem('MODULE_BUILDZIP')->setAsTitle();
@@ -318,131 +277,30 @@ $formSetupBuildzip->htmlButtonLabel = 'ModuleBuildZip';
 if (!empty($formSetupBuildzip->items) && $moduleName)
 {
 	$setupnotempty = 1;
-	//print $formSetupBuildzip->generateOutput(false,false,'EXPANDEDDOCBUILDER_DOCUMENT_BUILDZIP_SETUP'); //,'setup-title fieldrequired minwidth500');
-
-	//generateTableOutput($editMode = false, $hideTitle = false, $title = '', $cssfirstcolumn = '')
-	//generateLineOutput($item,
 	$editMode = false;
 	$hideTitle = ''; //null;
 	$cssfirstcolumn = '';
-	//
-
-	//if ($editMode) {
-		$out = '<form ' . $formSetupBuildzip->generateAttributesStringFromArray($formSetupBuildzip->formAttributes) . ' >';
-		$out .= '<input type="hidden" name="page_y" value="">';
-
-		// generate hidden values from $this->formHiddenInputs
-		if (!empty($formSetupBuildzip->formHiddenInputs) && is_array($formSetupBuildzip->formHiddenInputs)) {
-			foreach ($formSetupBuildzip->formHiddenInputs as $hiddenKey => $hiddenValue) {
-				$out .= '<input type="hidden" name="'.dol_escape_htmltag($hiddenKey).'" value="' . dol_escape_htmltag($hiddenValue) . '">';
-			}
+	$out = '<form ' . $formSetupBuildzip->generateAttributesStringFromArray($formSetupBuildzip->formAttributes) . ' >';
+	$out .= '<input type="hidden" name="page_y" value="">';
+	// generate hidden values from $this->formHiddenInputs
+	if (!empty($formSetupBuildzip->formHiddenInputs) && is_array($formSetupBuildzip->formHiddenInputs)) {
+		foreach ($formSetupBuildzip->formHiddenInputs as $hiddenKey => $hiddenValue) {
+			$out .= '<input type="hidden" name="'.dol_escape_htmltag($hiddenKey).'" value="' . dol_escape_htmltag($hiddenValue) . '">';
 		}
-	//}
-
-
-
-	/*
-	$title = 'EXPANDEDDOCBUILDER_DOCUMENT_BUILDZIP_SETUP';
-	$out .= '<div class="div-table-responsive-no-min">';
-		$out .= '<table class="noborder centpercent">';
-		if (empty($hideTitle))
-		{
-			if (empty($title))
-			{
-				$title = $langs->transnoentitiesnoconv("Parameter");
-			}
-			$out .= '<thead>';
-			$out .= '<tr class="liste_titre">';
-
-			$out .= '	<td'.($cssfirstcolumn ? ' class="'.$cssfirstcolumn.'"' : '').'>' . dolPrintHTML($title) . '</td>';
-
-			$out .= '	<td></td>';
-			$out .= '</tr>';
-			$out .= '</thead>';
-		}
-
-			// Sort items before render
-			//$//this->sortingItems();
-			$out .= '<tbody>';
-			foreach ($formSetupBuildzip->items as $item)
-			{
-				//$out .= $formSetupBuildzip->generateLineOutput($item, $editMode);
-			}
-
-			$trClass = 'oddeven';
-						//if ($item->getType() == 'title') {
-			//	$trClass = 'liste_titre';
-			//}
-			//if (!empty($item->fieldParams['trClass'])) {
-			//	$trClass .= ' '.$item->fieldParams['trClass'];
-			//}
-
-			//$this->setupNotEmpty++;
-
-			$out .= '<tr class="'.$trClass.'">';
-
-			$out .= '<td class="col-setup-title">';
-			//$out .= '<span id="helplink'.$item->confKey.'" class="spanforparamtooltip">';
-			//$out .= $this->form->textwithpicto($item->getNameText(), $item->getHelpText(), 1, 'info', '', 0, 3, empty($item->fieldParams['helpText']) ? 'tootips'.$item->confKey : ($item->fieldParams['helpText'] != 'noclick' ? $item->fieldParams['helpText'] : ''));
-			//$out .= '</span>';
-			$out .= '</td>';
-
-			$out .= '<td>';
-
-			if ($editMode)
-			{
-				//$out .= $item->generateInputField();
-			} else {
-				//$out .= $item->generateOutputField();
-			}
-
-			//if (!empty($item->errors)) {
-				// TODO : move set event message in a methode to be called by cards not by this class
-			//	setEventMessages(null, $item->errors, 'errors');
-			//}
-
-			$out .= '</td>';
-			$out .= '</tr>';
-
-
-
-			$out .= '</tbody>';
-
-		$out .= '</table>';
+	}
+	$out .= '<div class="form-setup-button-container center">';
+	$out .= '<input class="button button-save reposition" type="submit" value="' . $formSetupBuildzip->langs->trans($formSetupBuildzip->htmlButtonLabel ? : "buildzip") . '" name="buildzip">';
 	$out .= '</div>';
-	*/
-
-		$out .= '<div class="form-setup-button-container center">';
-		// Todo : remove .center by adding style to form-setup-button-container css class in all themes
-
-		$out .= '<input class="button button-save reposition" type="submit" value="' . $formSetupBuildzip->langs->trans($formSetupBuildzip->htmlButtonLabel ? : "buildzip") . '" name="buildzip">';
-		// Todo fix dolibarr style for <button and use <button instead of input
-		$out .= '</div>';
-
-
 	$out .= '</form>';
-
-
 	$out .= $formSetupBuildzip->htmlAfterOutputForm;
-
-
-
 	print $out;
-
-
-
-
-
 	print '<br>';
 }
-
 if (empty($setupnotempty))
 {
 	print '<br>'.$langs->trans("NothingToSetup");
 }
-
 // Page end
 print dol_get_fiche_end();
-
 llxFooter();
 $db->close();
