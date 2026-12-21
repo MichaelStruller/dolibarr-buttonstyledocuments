@@ -1,1 +1,2 @@
-some buttons in dolibarr havew the false class this module remocve the class
+some buttons in dolibarr have the false class and view different
+ this module remove the class
