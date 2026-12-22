@@ -1,9 +1,5 @@
 <?php
-/* Copyright (C) 2003	  Rodolphe Quiedeville <rodolphe@quiedeville.org>
- * Copyright (C) 2004-2012 Laurent Destailleur  <eldy@users.sourceforge.net>
- * Copyright (C) 2005-2012 Regis Houssin		<regis.houssin@capnetworks.com>
- * Copyright (C) 2016-2019 Garcia MICHEL <garcia@soamichel.fr>
- * Copyright (C) 2026 Michael Struller <micha@struller.de> changes for Category_Product
+/* Copyright (C) 2026 Michael Struller <micha@struller.de>
  *
  * This program is free software; you can redistribute it and/or modify
  * it under the terms of the GNU General Public License as published by
@@ -20,12 +16,10 @@
  */
 
 /**
- * 	\defgroup   buttonstyledocuments	 Module buttonstyledocuments
- *  \brief	  Example of a module descriptor.
- *				Such a file must be copied into htdocs/buttonstyledocuments/core/modules directory.
- *  \file	   htdocs/buttonstyledocuments/core/modules/modbuttonstyledocuments.class.php
+ * \defgroup	buttonstyledocuments	 Module buttonstyledocuments
+ *  \file	custom//buttonstyledocuments/core/modules/modbuttonstyledocuments.class.php
  *  \ingroup	buttonstyledocuments
- *  \brief	  Description and activation file for module buttonstyledocuments
+ *  \brief	Description and activation file for module buttonstyledocuments
  */
 include_once DOL_DOCUMENT_ROOT .'/core/modules/DolibarrModules.class.php';
 
@@ -44,7 +38,6 @@ class modbuttonstyledocuments extends DolibarrModules
 		global $langs,$conf;
 
 		$this->db = $db;
-
 		// Id for module (must be unique).
 		// Use here a free id (See in Home -> System information -> Dolibarr for list of used modules id).
 		//ID 194383 - 197979 : Michael Struller
@@ -60,7 +53,6 @@ class modbuttonstyledocuments extends DolibarrModules
 		//ID 210144 = jsonschematest
 		//ID 210145 = 
 		$this->numero = "197983";
-		
 		
 		// Key text used to identify module (for permissions, menus, etc...)
 		$this->rights_class = 'buttonstyledocuments';

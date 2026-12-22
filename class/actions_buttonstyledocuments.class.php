@@ -1,6 +1,5 @@
 <?php
-/* Copyright (C) 2016-2019 Garcia MICHEL <garcia@soamichel.fr>
- * Copyright (C) 2026 Michael Struller <micha@struller.de> changes for Category_Product
+/* Copyright (C) 2026 Michael Struller <micha@struller.de>
  *
  * This program is free software; you can redistribute it and/or modify
  * it under the terms of the GNU General Public License as published by
@@ -50,14 +49,7 @@ class Actionsbuttonstyledocuments  extends CommonHookActions
 		<input type="submit" 
 		class="button reposition" v
 		alue="Hinzufügen" name="addline" id="addline">
-		
-		
-		
-		
 		*/
-		
-		
-		
 		?>
 		<!-- script buttonstyledocuments change button css -->		
 		<script>

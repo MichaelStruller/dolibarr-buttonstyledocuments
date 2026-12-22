@@ -1,7 +1,5 @@
 <?php
-/* Copyright (C) 2026		SuperAdmin
- * Copyright (C) 2025       Frédéric France         <frederic.france@free.fr>
- *
+/* Copyright (C) 2026 Michael Struller <micha@struller.de>
  * This program is free software: you can redistribute it and/or modify
  * it under the terms of the GNU General Public License as published by
  * the Free Software Foundation, either version 3 of the License, or
@@ -17,9 +15,9 @@
  */
 
 /**
- * \file    bulkprices/lib/bulkprices.lib.php
- * \ingroup bulkprices
- * \brief   Library files with common functions for TextBlocks
+ * \file    buttonstyledocuments/lib/buttonstyledocuments.lib.php
+ * \ingroup buttonstyledocuments
+ * \brief   Library files with common functions for buttonstyledocuments
  */
 
 /**

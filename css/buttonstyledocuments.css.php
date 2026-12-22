@@ -1,5 +1,5 @@
 <?php
-/* Copyright (C) 2025 DoliMarketPlace <contact@dolimarketplace.com>
+/* Copyright (C) 2026 Michael Struller <micha@struller.de>
  *
  * This program is free software: you can redistribute it and/or modify
  * it under the terms of the GNU General Public License as published by
@@ -16,9 +16,9 @@
  */
 
 /**
- * \file    directprintpdf/css/directprintpdf.css.php
- * \ingroup directprintpdf
- * \brief   CSS file for module directprintpdf.
+ * \file    buttonstyledocuments/css/buttonstyledocuments.css.php
+ * \ingroup buttonstyledocuments
+ * \brief   CSS file for module buttonstyledocuments.
  */
 
 //if (! defined('NOREQUIREUSER')) define('NOREQUIREUSER','1');	// Not disabled because need to load personalized language
