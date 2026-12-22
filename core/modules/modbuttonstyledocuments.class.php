@@ -61,7 +61,7 @@ class modbuttonstyledocuments extends DolibarrModules
 		// It is used to group modules in module setup page
 		// Module label (no space allowed), used if translation string 'ModuleXXXName' not found (where XXX is value of numeric property 'numero' of module)
 		$this->name = preg_replace('/^mod/i','',get_class($this));
-		$this->version = "1.0.1";
+		$this->version = "1.0.2";
 		$this->description = "Module520260830Desc";
 		$this->descriptionlong = "Module520260830Desc";
 		$this->editor_name = "Michael Struller";

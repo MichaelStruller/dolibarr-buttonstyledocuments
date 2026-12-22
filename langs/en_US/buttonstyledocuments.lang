@@ -1,3 +1,9 @@
-Module520260830Name=Dolibarr Graduated Pricing
-Module520260830Desc=Dolibarr Graduated Pricing
+Module520260830Name=buttonstyledocuments
+Module520260830Desc=buttonstyledocuments
 
+BUTTONSTYLEDOCUMENTSSetup=Buttonstyledocuments module setup
+BUTTONSTYLEDOCUMENTSUpdateAvailable = New version available
+BUTTONSTYLEDOCUMENTSUpdateAvailableMsg = A newer version of the module is published on GitHub (%s, current: %s).
+BUTTONSTYLEDOCUMENTSUpdateSeeRelease = See the release and upgrade instructions
+BUTTONSTYLEDOCUMENTSCheckHint = Checks a subset of the EN16931 Schematron rules before injection (BR-CO-10..17, BR-27, BR-61, BR-IC-11/12, VAT category consistency...). Violations block in strict mode, otherwise they are added to the warnings.
+BUTTONSTYLEDOCUMENTSUpdateCheck = Check for updates

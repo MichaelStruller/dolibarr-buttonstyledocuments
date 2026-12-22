@@ -97,7 +97,11 @@ if (!class_exists('FormSetup')) {
 }
 $formSetup = new FormSetup($db);
 
-//$formSetup->newItem('BUTTONSTYLEDOCUMENTS_HIDE_REF')->setAsYesNo();
+$item = $formSetup->newItem('BUTTONSTYLEDOCUMENTS_UPDATE_CHECK')->setAsYesNo();
+$item->nameText = $langs->trans('BUTTONSTYLEDOCUMENTSUpdateCheck');
+$item->helpText = $langs->trans('BUTTONSTYLEDOCUMENTSUpdateCheckHint');
+
+
 /*
 • MAIN_FONTAWESOME_FAMILY: Definiert den Namen der Schriftfamilie (z. B. Font Awesome 6 Pro).
 • MAIN_FONTAWESOME_DIRECTORY: Pfad zum Verzeichnis der Font-Dateien (z. B. /theme/common/fontawesome-6).
@@ -250,12 +254,27 @@ $linkback = '<a href="'.($backtopage ? $backtopage : DOL_URL_ROOT.'/admin/module
 
 print load_fiche_titre($langs->trans($title), $linkback, 'title_setup');
 
+
+// Show a "New version available" banner if GitHub reports a version newer than the local one.
+require_once dirname(__DIR__).'/core/modules/modbuttonstyledocuments.class.php';
+$modDesc = new modbuttonstyledocuments($db);
+$updateInfo = buttonstyledocuments_check_latest_release($db, $modDesc->version);
+if ($updateInfo !== null) 
+{
+	print '<div class="warning" style="margin:8px 0;padding:10px;border-left:4px solid #e67e22;background:#fff3e0;">';
+	print '<strong>'.$langs->trans("BUTTONSTYLEDOCUMENTSUpdateAvailable").'</strong> : ';
+	print $langs->trans("BUTTONSTYLEDOCUMENTSUpdateAvailableMsg", dol_escape_htmltag($updateInfo['version']), dol_escape_htmltag($modDesc->version));
+	print ' <a href="'.dol_escape_htmltag($updateInfo['url']).'" target="_blank" rel="noopener">'.$langs->trans("BUTTONSTYLEDOCUMENTSUpdateSeeRelease").'</a>';
+	print '</div>';
+}
+
+
 // Configuration header
 $head = buttonstyledocumentsAdminPrepareHead();
 print dol_get_fiche_head($head, 'settings', $langs->trans($title), -1, "buttonstyledocuments@buttonstyledocuments");
 
 // Setup page goes here
-echo '<span class="opacitymedium">'.$langs->trans("buttonstyledocumentsSetupPage").'</span><br><br>';
+//echo '<span class="opacitymedium">'.$langs->trans("buttonstyledocumentsSetupPage").'</span><br><br>';
 
 if (!empty($formSetup->items)) 
 {
