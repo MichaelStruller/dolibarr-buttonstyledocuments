@@ -201,9 +201,8 @@ if ($action == 'buildzip')
 		{
 			if(function_exists($run_action))
 			{
-				//z´the include file or function do not know $langs
+				//the include file or function do not know $langs
 				$run_action($langs);
-				//print $run_action().'<br>';
 			}
 		}
 	}
@@ -220,6 +219,7 @@ if ($action == 'buildzip')
 		{
 			dol_mkdir($dirofmodule);
 		}
+		
 		//in \core\lib\files.lib.php function dol_compress_dir() we can get an windows path seperator '\' so the regex will not exclude
 		// we replace the / with \ in the regex
 		if(DIRECTORY_SEPARATOR == '\\')

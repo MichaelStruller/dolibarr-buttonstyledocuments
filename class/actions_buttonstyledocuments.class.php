@@ -35,6 +35,29 @@ class Actionsbuttonstyledocuments  extends CommonHookActions
 	{
 		global $langs, $conf;
 		$context = $parameters['currentcontext'];
+		/*
+		this button view false
+		<input 
+		class="button buttongen reposition nomargintop nomarginbottom" 
+		id="builddoc_generatebutton" name="builddoc_generatebutton" type="submit" value="Erzeugen Erweitert" style="background-color: rgb(255, 127, 0); color: rgb(255, 255, 255);">
+		
+		this too
+		<input type="submit" 
+		class="reposition button buttongen marginbottomonly button-save" 
+		id="savelinebutton marginbottomonly" name="save" value="Speichern">
+		
+		this is ok
+		<input type="submit" 
+		class="button reposition" v
+		alue="Hinzufügen" name="addline" id="addline">
+		
+		
+		
+		
+		*/
+		
+		
+		
 		?>
 		<!-- script buttonstyledocuments change button css -->		
 		<script>
